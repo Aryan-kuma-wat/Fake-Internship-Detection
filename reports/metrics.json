@@ -1,0 +1,107 @@
+{
+  "data": {
+    "raw_rows": 17880,
+    "raw_fakes": 866,
+    "unique_rows": 12670,
+    "unique_fakes": 531,
+    "duplicate_groups_with_conflicting_labels": 5,
+    "companies": 4402,
+    "train_rows": 10136,
+    "train_fakes": 425,
+    "test_rows": 2534,
+    "test_fakes": 106
+  },
+  "cross_validation_average_precision": {
+    "logistic_regression_c1": 0.546,
+    "logistic_regression_c10": 0.61,
+    "logistic_regression_c10_balanced": 0.618,
+    "linear_svm_balanced": 0.625,
+    "complement_naive_bayes": 0.286
+  },
+  "thresholds": {
+    "high": -0.8688,
+    "caution": -2.5373
+  },
+  "test": {
+    "baseline_average_precision": 0.042,
+    "baseline_accuracy_all_legit": 0.958,
+    "average_precision": 0.575,
+    "high": {
+      "precision": 0.841,
+      "recall": 0.349,
+      "f1": 0.493,
+      "accuracy": 0.97,
+      "true_positives": 37,
+      "false_positives": 7,
+      "false_negatives": 69,
+      "true_negatives": 2421
+    },
+    "caution_or_high": {
+      "precision": 0.366,
+      "recall": 0.66,
+      "f1": 0.471,
+      "accuracy": 0.938,
+      "true_positives": 70,
+      "false_positives": 121,
+      "false_negatives": 36,
+      "true_negatives": 2307
+    },
+    "confidence_95": {
+      "average_precision": [
+        0.465,
+        0.698
+      ],
+      "precision": [
+        0.722,
+        0.941
+      ],
+      "recall": [
+        0.261,
+        0.467
+      ],
+      "f1": [
+        0.389,
+        0.605
+      ]
+    },
+    "critical_rules_alone": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "accuracy": 0.958,
+      "true_positives": 0,
+      "false_positives": 1,
+      "false_negatives": 106,
+      "true_negatives": 2427
+    },
+    "final_verdict": {
+      "high": {
+        "postings": 45,
+        "fakes": 37
+      },
+      "caution": {
+        "postings": 152,
+        "fakes": 34
+      },
+      "low": {
+        "postings": 2315,
+        "fakes": 31
+      },
+      "unknown": {
+        "postings": 22,
+        "fakes": 4
+      }
+    }
+  },
+  "leaky_random_split_for_comparison": {
+    "average_precision": 0.95,
+    "precision": 0.992,
+    "recall": 0.688,
+    "f1": 0.812,
+    "accuracy": 0.985,
+    "true_positives": 119,
+    "false_positives": 1,
+    "false_negatives": 54,
+    "true_negatives": 3402
+  }
+}
