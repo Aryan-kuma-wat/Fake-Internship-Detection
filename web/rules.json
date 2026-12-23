@@ -1,0 +1,84 @@
+{
+  "rules": [
+    {
+      "id": "pay_to_work",
+      "severity": "critical",
+      "label": "Asks you to pay a fee or deposit",
+      "advice": "Genuine employers don't charge for registration, training, certificates or equipment.",
+      "patterns": [
+        "\\b(registration|joining|onboarding|training|certificate|certification|enrol?lment|application|verification|refundable|caution|security|processing|admin|laptop|id card)\\b[^\\n]{0,30}\\b(fees?|deposit|charges?|payment)\\b",
+        "\\b(pay|deposit|transfer|remit)\\b[^\\n]{0,60}\\bto (confirm|secure|book|reserve|activate|unlock|get started)\\b",
+        "\\b(send|deposit|remit|buy|purchase|submit)\\b[^\\n]{0,40}(₹|\\brs\\.?|\\binr) ?[0-9]"
+      ],
+      "unless": "\\b(no|zero|without( any)?|free of)\\s+(\\w+\\s+){0,3}(fees?|deposit|charges?|payment)\\b|\\b(never|not|n't|don't|doesn't|won't)\\s+(\\w+\\s+){0,2}(charge|ask|require|collect|request|pay)\\b|\\bwe (will )?(pay|cover|reimburse)\\b|\\b(is|are|fully) (covered|reimbursed|waived)\\b|\\bpaid (by (us|the company)|training)\\b|\\b(payment processing|credit card processing|security (guard|officer|clearance|system|engineer))\\b"
+    },
+    {
+      "id": "sensitive_documents",
+      "severity": "critical",
+      "label": "Asks for ID or bank details up front",
+      "advice": "Share identity or bank details only after a signed offer, through the company's own system.",
+      "patterns": [
+        "\\b(send|share|submit|provide|upload|give|email|whatsapp|forward)\\b[^\\n]{0,60}\\b(aadha+r|pan card|bank (account )?(details|info|information|account)|account number|passport (copy|number)|otp|upi pin|cvv|debit card|credit card (number|details)|social security number)\\b"
+      ],
+      "unless": "\\b(never|not|n't|don't|doesn't|won't)\\s+(\\w+\\s+){0,3}(send|share|submit|provide|upload|give|email|ask|request|require)\\b"
+    },
+    {
+      "id": "money_mule",
+      "severity": "critical",
+      "label": "Asks you to move money through your own account",
+      "advice": "This is how money laundering recruits people. You could be held liable.",
+      "patterns": [
+        "\\b(receive|receiving|deposit|cash|process|collect)\\b[^\\n]{0,40}\\b(cheques?|checks?|payments?|funds|money|money orders?)\\b[^\\n]{0,80}\\b(your (own |personal )?(bank )?account|forward (the|it|them)|(wire|western union|moneygram))\\b",
+        "\\b(keep|deduct|retain)\\b[^\\n]{0,30}\\b(percent|commission|[0-9]{1,2} ?%)[^\\n]{0,40}\\b(transfer|cheque|check|payment|transaction|funds|amount)\\b"
+      ],
+      "unless": null
+    },
+    {
+      "id": "guaranteed_income",
+      "severity": "warning",
+      "label": "Promises guaranteed or easy income",
+      "advice": "Real pay depends on a role and a contract. Ask for both in writing.",
+      "patterns": [
+        "\\bguaranteed (\\w+ )?(salary|income|earnings?|pay|payment|payout|weekly|monthly)\\b",
+        "\\b(earn|make)\\b[^\\n]{0,20}(₹|\\brs\\.?|\\binr|\\$) ?[0-9][0-9,.]*k?\\+?[^\\n]{0,12}(daily|(per|a|every|/) ?(day|week))\\b",
+        "(₹|\\brs\\.?|\\binr|\\$) ?[0-9][0-9,.]*k?[^\\n]{0,20}\\bguaranteed\\b|\\b(easy|quick|extra) (money|cash|income)\\b"
+      ],
+      "unless": null
+    },
+    {
+      "id": "chat_app_contact",
+      "severity": "warning",
+      "label": "Moves the conversation to WhatsApp or Telegram",
+      "advice": "Reply through the company's official careers page or email domain instead.",
+      "patterns": [
+        "\\b(contact|message|text|dm|join|ping|call|reach|add|send|apply)\\b[^\\n]{0,40}\\b(whats ?app|telegram)\\b",
+        "\\b(whats ?app|telegram)\\b[^\\n]{0,20}(\\b(us|me|hr|now|group|link|number)\\b|\\+?[0-9]{5})"
+      ],
+      "unless": null
+    },
+    {
+      "id": "free_email",
+      "severity": "warning",
+      "label": "Uses a personal email address",
+      "advice": "Check that the recruiter can write to you from the company's own domain.",
+      "patterns": ["\\b[a-z0-9._%+-]+@(gmail|yahoo|hotmail|outlook|rediffmail|ymail|aol)\\.[a-z.]{2,}"],
+      "unless": null
+    },
+    {
+      "id": "no_interview",
+      "severity": "warning",
+      "label": "Offers the job without an interview",
+      "advice": "Ask to speak with the person you would report to before accepting anything.",
+      "patterns": ["\\b(no|without( an| any)?) (formal )?interviews?\\b|\\b(direct|instant|spot) (joining|selection|hiring|offer)\\b|\\bselected without\\b"],
+      "unless": null
+    },
+    {
+      "id": "pressure",
+      "severity": "warning",
+      "label": "Pressures you to act fast",
+      "advice": "A real offer survives a day of checking. Take the day.",
+      "patterns": ["\\b(limited|few) (seats?|slots?|spots?)\\b|\\b(seats?|slots?|spots?) (are )?(filling|limited|left)\\b|\\bact now\\b|\\bhurry\\b|\\bwithin (24|12|2|few) hours\\b|\\boffer (expires|valid)\\b"],
+      "unless": null
+    }
+  ]
+}

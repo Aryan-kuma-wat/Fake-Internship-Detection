@@ -1,0 +1,86 @@
+:root {
+  --desk: #dbe4ec;
+  --paper: #ffffff;
+  --ink: #15233f;
+  --soft: #4a5a75;
+  --rule: #aebccb;
+  --red: #b3122b;
+  --red-wash: #ffd9dc;
+  --marker: #ffe867;
+  --blue: #1546b0;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 1rem; }
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: 1.0625rem/1.55 "Schibsted Grotesk", system-ui, sans-serif;
+}
+header, main, footer { max-width: 68rem; margin-inline: auto; padding-inline: 1.25rem; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.25rem; }
+header p { margin: 0; }
+.name { font-weight: 800; }
+nav { display: flex; gap: 1.5rem; }
+a { color: var(--blue); text-underline-offset: .18em; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+#result:focus { outline: none; }
+
+h1 { max-width: 17ch; margin: 2.5rem 0 .75rem; font-size: clamp(2.25rem, 6vw, 3.75rem); font-weight: 800; line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
+h2 { margin: 0 0 .5rem; font-size: 1.75rem; font-weight: 800; line-height: 1.15; letter-spacing: -.015em; }
+h3 { margin: 1.75rem 0 .25rem; font-size: 1.0625rem; font-weight: 700; }
+p { margin: 0 0 .75rem; max-width: 65ch; }
+.lead { margin-bottom: 1.75rem; font-size: 1.2rem; color: var(--soft); }
+
+label { display: block; margin-bottom: .4rem; font-weight: 700; }
+textarea, #sheet {
+  width: 100%;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  padding: clamp(1.1rem, 3vw, 2rem);
+  font: 1.125rem/1.7 Literata, Georgia, serif;
+}
+textarea { display: block; resize: vertical; min-height: 15rem; }
+textarea::placeholder { color: var(--soft); opacity: 1; }
+#sheet { white-space: pre-wrap; overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1rem; }
+.actions p { margin: 0; }
+button { font: inherit; cursor: pointer; border-radius: 3px; }
+#check, #edit { border: 0; background: var(--ink); color: #fff; font-weight: 700; padding: .8rem 1.5rem; }
+#check:hover, #edit:hover { background: var(--blue); }
+#check:disabled { background: var(--soft); cursor: default; }
+#edit { margin-top: 1rem; }
+.examples { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.25rem; margin-top: 1.25rem; }
+.examples p { margin: 0; color: var(--soft); }
+.examples button { border: 0; background: none; padding: .35rem 0; color: var(--blue); text-decoration: underline; text-underline-offset: .18em; }
+
+#result { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+mark { color: inherit; background: var(--marker); padding: .1em 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+mark.critical { background: var(--red-wash); text-decoration: underline 2px var(--red); text-underline-offset: .25em; }
+mark sup { margin-left: .15em; font: 700 .75rem/1 "Schibsted Grotesk", sans-serif; color: var(--red); }
+#verdict { font-size: 2.1rem; }
+[data-verdict="high"] #verdict { color: var(--red); }
+#flags { margin: 1.25rem 0 0; padding: 0 0 0 1.5rem; }
+#flags:empty { display: none; }
+#flags li { padding: .7rem 0 .7rem .25rem; border-top: 1px solid var(--rule); }
+#flags li::marker { font-weight: 700; }
+#flags .critical::marker, #flags .critical strong { color: var(--red); }
+#flags span { display: block; }
+
+.verify, #accuracy { margin-top: 4.5rem; }
+main ul { max-width: 65ch; margin: .5rem 0 0; padding-left: 1.2rem; }
+main ul li { margin-bottom: .5rem; }
+.table { overflow-x: auto; margin: 1rem 0 1.25rem; }
+table { border-collapse: collapse; width: 100%; max-width: 42rem; }
+th, td { padding: .7rem 1rem .7rem 0; border-bottom: 1px solid var(--rule); text-align: left; font-variant-numeric: tabular-nums; }
+tbody th { font-weight: 500; }
+td { font-size: 1.35rem; font-weight: 700; }
+footer { margin-top: 4rem; padding-block: 1.5rem 2.5rem; color: var(--soft); }
+
+@media (max-width: 50rem) {
+  #result { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .notes { order: -1; }
+  h1 { margin-top: 1.25rem; }
+}

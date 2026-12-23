@@ -1,174 +1,84 @@
-# 🔍 Fake Internship Detection Using Machine Learning
+# FakeJob Shield
 
-> **A College Data Science Mini Project**  
-> Detects whether an internship/job posting is **Fake** or **Legitimate** using NLP and ML.
+Paste an internship or job posting and see its scam warning signs marked up.
 
----
+**[Try the demo](https://aryan-kuma-wat.github.io/Fake-Internship-Detection/)**. It runs the trained model in your browser, so the text you paste isn't sent anywhere.
 
-## 📋 Problem Statement
+## How it works
 
-Every day, thousands of students and job seekers fall victim to fake internship and job postings online. Scammers craft convincing-looking posts to steal personal data, demand registration fees, or commit financial fraud. This project uses **Natural Language Processing (NLP)** and **Machine Learning** to automatically classify a job posting as **Fake** or **Legitimate**, helping protect users before they apply.
+Two separate checks feed one verdict:
 
----
+1. **A model** compares the wording with known fake postings. It is logistic regression on TF-IDF words and word pairs, trained on the EMSCAD dataset.
+2. **Written rules** catch tactics the dataset barely contains, such as registration fees, Aadhaar requests and cheque forwarding. Each flag points to the sentence that caused it.
 
-## 🎯 Objectives
+The verdict is never "safe". When nothing is found, the demo says so and explains how to verify the company.
 
-- Detect fake internship/job postings automatically
-- Analyse text features in job descriptions using NLP
-- Apply TF-IDF vectorization to convert text to numbers
-- Train and compare multiple ML classifiers
-- Build a user-friendly prediction interface
+## Results
 
----
+Tested once on 2,534 held-out postings (106 fake) from companies that don't appear in training.
 
-## 📦 Dataset
+| Model result | Precision | Recall | F1 |
+|---|---|---|---|
+| Strong match ("high") | 0.84 | 0.35 | 0.49 |
+| Strong or partial match | 0.37 | 0.66 | 0.47 |
 
-- **Source:** [Kaggle – Real or Fake Job Postings](https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobpostings)
-- **File:** `dataset/fake_job_postings.csv`
-- **Size:** ~17,880 job postings
-- **Target:** `fraudulent` column (0 = Legitimate, 1 = Fake)
+Average precision is **0.57**, with a 95% interval of 0.47 to 0.70. Guessing would score 0.04. In plain terms, a "high" result is usually right, but about two in three fakes don't reach it.
 
-### Key Columns
+Accuracy isn't used, because labelling every posting genuine already scores 96%.
 
-| Column | Description |
-|---|---|
-| `title` | Job/internship title |
-| `company_profile` | About the company |
-| `description` | Full job description |
-| `requirements` | Skills and qualifications required |
-| `location` | Job location |
-| `salary_range` | Salary info (often missing in fakes) |
-| `fraudulent` | **Target: 1 = Fake, 0 = Real** |
+### Why these numbers are lower than most
 
----
+The dataset repeats postings and companies, so an ordinary random split puts near-copies of test postings into training. The same model on both splits:
 
-## 🏗️ Project Architecture
+| Split | Average precision | F1 |
+|---|---|---|
+| Random rows | 0.95 | 0.81 |
+| Duplicates removed, companies held out | 0.57 | 0.49 |
 
-```
-Dataset (CSV)
-    │
-    ▼
-Data Cleaning (pandas)
-    │  • Remove nulls & duplicates
-    │  • Select key columns
-    ▼
-Feature Engineering
-    │  • Combine title + description + requirements
-    ▼
-NLP Text Processing (NLTK)
-    │  • Lowercase, remove punctuation/stopwords
-    │  • Tokenize
-    ▼
-TF-IDF Vectorization (sklearn)
-    │  • Convert text → numerical matrix
-    ▼
-ML Model Training
-    │  • Logistic Regression
-    │  • Naive Bayes
-    │  • Random Forest
-    │  • SVM
-    ▼
-Model Evaluation
-    │  • Accuracy, Precision, Recall, F1
-    │  • Confusion Matrix
-    ▼
-Prediction System
-    │  • Input description → Fake/Legitimate
-    ▼
-Streamlit Web App (Optional)
-```
+The first row mostly rewards recognising companies. The second is closer to what a user faces, so it is the one reported. F1 is at each split's own cut-off.
 
----
+An earlier version of this project claimed 98% accuracy. That figure wasn't backed by the code: the saved model had been trained on 3,000 generated postings, and the demo used keyword rules instead of the model. Version 3 is a rewrite that fixes both.
 
-## 📂 Folder Structure
+## Limits
 
-```
-Fake_Internship_Detection/
-│
-├── dataset/
-│   └── fake_job_postings.csv        ← Download from Kaggle
-│
-├── notebook/
-│   └── internship_detection.ipynb   ← Main Jupyter Notebook
-│
-├── models/
-│   └── trained_model.pkl            ← Saved best model
-│   └── tfidf_vectorizer.pkl         ← Saved TF-IDF vectorizer
-│
-├── app/
-│   ├── prediction_script.py         ← Command-line prediction tool
-│   └── streamlit_app.py             ← Web app interface
-│
-├── requirements.txt
-└── README.md
-```
+- The postings are in English, date from 2012 to 2014 and are mostly from the United States. Only 276 of 17,880 are from India.
+- The written rules haven't been tested on a large set of real Indian scams. [`data/`](data/README.md) explains how that set will be built.
+- Scammers can reword a posting to avoid both checks.
+- It reads only the text. It can't confirm that a company or recruiter is real.
 
----
+## Run it
 
-## 🚀 How to Run
+Needs Python 3.12 or later. Node.js is needed only for the parity test.
 
-### Step 1: Install Dependencies
 ```bash
 pip install -r requirements.txt
+flask --app fakejob.api run              # demo and API at http://127.0.0.1:5000
+python -m fakejob posting.txt            # check one file
+python -m fakejob.train                  # retrain, evaluate and export
+pytest                                   # all tests; add -m "not slow" for a quick run
 ```
 
-### Step 2: Download Dataset
-Download `fake_job_postings.csv` from [Kaggle](https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobpostings) and place it in the `dataset/` folder.
+API:
 
-### Step 3: Run the Notebook
-Open `notebook/internship_detection.ipynb` in Jupyter Notebook or Google Colab and run all cells.
-
-### Step 4: Run Prediction Script
 ```bash
-python app/prediction_script.py
+curl -s http://127.0.0.1:5000/api/analyse \
+  -H "Content-Type: application/json" \
+  -d '{"text": "Pay Rs. 999 registration fee to confirm your seat."}'
 ```
 
-### Step 5: Run Web App (Optional)
-```bash
-streamlit run app/streamlit_app.py
-```
+## Layout
 
----
-
-## 🧠 Models Used
-
-| Model | Description |
+| Path | Contents |
 |---|---|
-| Logistic Regression | Fast linear classifier, great baseline |
-| Naive Bayes | Probabilistic, excellent for text data |
-| Random Forest | Ensemble of decision trees, robust |
-| SVM | Finds optimal separating hyperplane |
+| `fakejob/data.py` | Loading, duplicate removal, company-based split |
+| `fakejob/train.py` | Model choice, thresholds, evaluation, export |
+| `fakejob/model.py`, `text.py`, `rules.py` | Scoring, with no scikit-learn or pickle files |
+| `web/engine.js` | The same scoring in JavaScript |
+| `web/model.json`, `web/rules.json` | Shared by Python and the browser |
+| `reports/metrics.json` | Every published number, generated by `train.py` |
 
----
+Tests check that Python and JavaScript agree, and that the numbers above match the shipped model.
 
-## 📊 Sample Results
+## Dataset
 
-| Model | Accuracy | F1 Score |
-|---|---|---|
-| Logistic Regression | ~97% | ~0.96 |
-| Naive Bayes | ~96% | ~0.95 |
-| Random Forest | ~98% | ~0.97 |
-| SVM | ~97% | ~0.96 |
-
-*(Actual results may vary depending on dataset version)*
-
----
-
-## 👨‍💻 Technologies Used
-
-- **Python 3.x**
-- **Pandas & NumPy** – Data manipulation
-- **NLTK** – Natural Language Processing
-- **Scikit-learn** – Machine Learning models & TF-IDF
-- **Matplotlib & Seaborn** – Visualizations
-- **Streamlit** – Web interface
-
----
-
-## 📝 Conclusion
-
-This project demonstrates how NLP and Machine Learning can effectively identify fraudulent job postings, achieving up to **98% accuracy**. The system can be used as a browser extension, API, or web app to protect job seekers in real time.
-
----
-
-*Made with ❤️ as a Data Science Mini Project*
+[Real or Fake: Fake Job Posting Prediction](https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobpostings) on Kaggle, which is the Employment Scam Aegean Dataset (EMSCAD) from the University of the Aegean.
